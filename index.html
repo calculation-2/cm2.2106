@@ -1172,9 +1172,9 @@
               (pb > 0 ? '<span class="cmp-sub">' + f0(totB) + '</span>' : "") +
             "</td>" +
             '<td><span class="cmp-diff' + (diff === 0 ? " is-zero" : "") + '">' +
-              (diff > 0 ? "-" + fmtN(diff) : "-") +
+              (diff > 0 ? fmtN(diff) : "-") +
             "</span>" +
-              (diffTot > 0 ? '<span class="cmp-sub">-' + f0(diffTot) + '</span>' : "") +
+              (diffTot > 0 ? '<span class="cmp-sub">' + f0(diffTot) + '</span>' : "") +
             "</td>" +
           "</tr>"
         );
