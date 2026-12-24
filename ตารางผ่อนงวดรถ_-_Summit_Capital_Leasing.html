@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ตารางผ่อนงวดรถ - Summit Capital Leasing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* iPhone 3G / iOS 2-3 Classic Skeuomorphic Palette */
+      --bg-pinstripe-a: #c5ccd4;
+      --bg-pinstripe-b: #d0d7df;
+      --surface: #f7f7f7;
+      --surface-alt: #e9edf2;
+      --ink: #111111;
+      --ink-secondary: #385487;
+      --mute: #4c566c;
+      --line: #ababab;
+      --line-light: #e0e0e0;
+      --acc: #366ad3;
+      --acc-deep: #1e418a;
+      --gold: #f5b800;
+      --loan-orange: #c94a00;
+      --green: #1e8f35;
+      --bad: #c02821;
+      --ios3-font: "Helvetica Neue", Helvetica, "Noto Sans Thai", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--ios3-font);
+      color: var(--ink);
+      min-height: 100dvh;
+      line-height: 1.38;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+      /* Classic iPhone 3G Grouped Table Pin-stripe Background */
+      background-color: var(--bg-pinstripe-a);
+      background-image: repeating-linear-gradient(
+        90deg,
+        #c5ccd4 0px,
+        #c5ccd4 2px,
+        #cbd2d8 2px,
+        #cbd2d8 4px
+      );
+      padding: calc(46px + env(safe-area-inset-top)) 10px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    /* Classic Glossy Navigation Bar */
+    .version-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding-top: env(safe-area-inset-top);
+      height: calc(36px + env(safe-area-inset-top));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(
+        180deg,
+        #b0bccd 0%,
+        #889bb3 50%,
+        #6d84a2 51%,
+        #587192 100%
+      );
+      border-bottom: 1px solid #2d3642;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 1px 3px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .version-bar span {
+      display: inline-block;
+      padding: 2px 10px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
+    }
+
+    main {
+      width: 100%;
+      max-width: 396px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #2f3e52;
+      margin-bottom: 12px;
+      line-height: 1.24;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .brand {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #385487;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1px;
+    }
+
+    .subtitle {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #4c566c;
+      margin-top: 2px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .card {
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #999999;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Classic Blue Glossy Input Card */
+    .card-top {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        #6889c2 0%,
+        #3f68ad 48%,
+        #2b5192 50%,
+        #1f427e 100%
+      );
+      padding: 12px 12px 10px;
+      color: #ffffff;
+      border: 1px solid #162e57;
+      border-radius: 10px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 2px 4px rgba(0, 0, 0, 0.28);
+    }
+
+    .fld {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0;
+    }
+
+    .fld:first-of-type {
+      margin-top: 0;
+    }
+
+    .card-top label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
+    }
+
+    .card-top input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #1b3661;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #111111;
+      text-align: right;
+      font-weight: 700;
+      font-size: 1.08rem;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.28),
+        0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .card-top input:focus {
+      background: #fffde6;
+      border-color: #f5b800;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.22),
+        0 0 0 2px rgba(245, 184, 0, 0.65);
+    }
+
+    .hint {
+      position: relative;
+      z-index: 1;
+      text-align: right;
+      margin: 0 0 4px;
+      min-height: 1.2em;
+    }
+
+    .hint span {
+      display: none;
+      background: linear-gradient(180deg, #ffe266 0%, #f5b800 100%);
+      color: #1a1a1a;
+      border: 1px solid #a67800;
+      border-radius: 5px;
+      padding: 1px 8px;
+      font-weight: 700;
+      font-size: 0.74rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .hint span.show {
+      display: inline-block;
+    }
+
+    .fld-total {
+      border-top: 1px solid rgba(0, 0, 0, 0.25);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      padding-top: 8px;
+      margin-top: 6px;
+      margin-bottom: 0;
+    }
+
+    #loan {
+      background: linear-gradient(180deg, #fffdf5 0%, #f3efe0 100%);
+      border: 1px solid #1b3661;
+      color: var(--loan-orange);
+      font-weight: 700;
+      font-size: 1.26rem;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 0 rgba(255, 255, 255, 0.35);
+      cursor: default;
+    }
+
+    .err {
+      position: relative;
+      z-index: 1;
+      color: #ffdddd;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+      min-height: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-top: 0;
+      text-align: right;
+    }
+
+    .err:not(:empty) {
+      margin-top: 6px;
+    }
+
+    .card-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    /* Classic Glossy Push Button */
+    .btn-clear {
+      appearance: none;
+      border: 1px solid #1a2d4c;
+      background: linear-gradient(
+        180deg,
+        #7f9ad0 0%,
+        #5374b3 50%,
+        #3f609f 51%,
+        #36558f 100%
+      );
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 2px 3px rgba(0, 0, 0, 0.32);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+    }
+
+    .btn-clear:hover {
+      background: linear-gradient(
+        180deg,
+        #8fa7d6 0%,
+        #6282bf 50%,
+        #4a6bad 51%,
+        #3f609f 100%
+      );
+    }
+
+    .btn-clear:active {
+      background: linear-gradient(180deg, #2d4779 0%, #3d5d99 100%);
+      transform: translateY(2px) scale(0.96);
+      box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.48),
+        0 0 1px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-clear:hover {
+      background: linear-gradient(
+        180deg,
+        #8fa7d6 0%,
+        #6282bf 50%,
+        #4a6bad 51%,
+        #3f609f 100%
+      );
+    }
+
+    .btn-clear:active {
+      background: linear-gradient(180deg, #162849 0%, #203761 100%);
+      border-color: #0e1a30;
+      color: #c7d6ef;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8);
+      transform: translateY(4px) scale(0.92);
+      box-shadow:
+        inset 0 4px 10px rgba(0, 0, 0, 0.8),
+        inset 0 1px 2px rgba(0, 0, 0, 0.9),
+        0 0 0 rgba(0, 0, 0, 0);
+    }
+
+    /* Classic iPhone 3G UISegmentedControl */
+    .mode-switch {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: linear-gradient(180deg, #f3f3f3 0%, #d4d4d4 50%, #c6c6c6 51%, #b7b7b7 100%);
+      border: 1px solid #7f7f7f;
+      border-radius: 8px;
+      padding: 0;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      user-select: none;
+    }
+
+    .mode-btn {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: none;
+      border-right: 1px solid #8a8a8a;
+      background: transparent;
+      color: #444444;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      cursor: pointer;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mode-btn:last-child {
+      border-right: none;
+    }
+
+    .mode-btn.active {
+      color: #ffffff;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
+      background: linear-gradient(
+        180deg,
+        #5e87d6 0%,
+        #366ad3 49%,
+        #2253b8 50%,
+        #1e4aa6 100%
+      );
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.28);
+    }
+
+    .is-mode-hidden {
+      display: none !important;
+    }
+
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cmp-col {
+      background: var(--surface);
+      border: 1px solid #999999;
+      border-top: 3px solid var(--acc);
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.75),
+        inset 0 1px 0 #ffffff;
+    }
+
+    .cmp-col.col-b {
+      border-top-color: var(--bad);
+    }
+
+    .cmp-head {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--acc-deep);
+      text-align: center;
+      margin-bottom: 8px;
+      text-shadow: 0 1px 0 #ffffff;
+    }
+
+    .cmp-col.col-b .cmp-head {
+      color: var(--bad);
+    }
+
+    .cmp-field {
+      margin-bottom: 6px;
+      position: relative;
+    }
+
+    .cmp-field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--mute);
+      margin-bottom: 3px;
+      text-align: center;
+    }
+
+    .cmp-down-wrap {
+      position: relative;
+    }
+
+    .cmp-pct-pop {
+      position: absolute;
+      bottom: calc(100% + 5px);
+      right: -8%;
+      background: linear-gradient(180deg, #ffe266 0%, #f5b800 100%);
+      color: #111111;
+      border: 1px solid #a67800;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      line-height: 1.25;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .cmp-pct-pop::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      transform: translateX(-50%);
+      border-width: 4px 4px 0 4px;
+      border-style: solid;
+      border-color: #a67800 transparent transparent transparent;
+    }
+
+    .cmp-pct-pop.is-free,
+    .cmp-col.col-b .cmp-pct-pop.is-free {
+      background: linear-gradient(180deg, #3ac357 0%, #1e8f35 100%);
+      border-color: #145e23;
+      color: #ffffff;
+    }
+
+    .cmp-pct-pop.is-free::after,
+    .cmp-col.col-b .cmp-pct-pop.is-free::after {
+      border-color: #145e23 transparent transparent transparent;
+    }
+
+    .cmp-pct-pop.show {
+      opacity: 1;
+    }
+
+    .cmp-field input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #8c8c8c;
+      border-radius: 5px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-align: right;
+      color: var(--ink);
+      background: #ffffff;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .cmp-field input:focus {
+      background: #fffde6;
+      border-color: #366ad3;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.16), 0 0 0 2px rgba(54, 106, 211, 0.35);
+    }
+
+    .cmp-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--mute);
+      padding: 6px 2px 0;
+      border-top: 1px solid #d4d4d4;
+      margin-top: 6px;
+    }
+
+    .cmp-meta strong {
+      color: var(--loan-orange);
+      font-size: 0.94rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .cmp-table-wrap {
+      background: var(--surface);
+      border: 1px solid #999999;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.75),
+        inset 0 1px 0 #ffffff;
+      overflow-x: auto;
+    }
+
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cmp-table th {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #444444;
+      padding: 6px 4px;
+      border-bottom: 1px solid #b5b5b5;
+      background: linear-gradient(180deg, #f1f1f1 0%, #dddddd 100%);
+      text-align: center;
+    }
+
+    .cmp-table th.th-a { color: var(--acc-deep); }
+    .cmp-table th.th-b { color: var(--bad); }
+
+    .cmp-table td {
+      padding: 7px 4px;
+      border-bottom: 1px solid #e0e0e0;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      vertical-align: top;
+      background: #ffffff;
+    }
+
+    .cmp-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cmp-n {
+      display: inline-block;
+      background: linear-gradient(180deg, #6289cf 0%, #2d5aa9 100%);
+      color: #ffffff;
+      border: 1px solid #1b3a73;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .cmp-val {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .cmp-val-b {
+      color: var(--bad);
+    }
+
+    .cmp-sub {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 500;
+      color: var(--mute);
+      margin-top: 2px;
+    }
+
+    .cmp-diff {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--green);
+    }
+
+    .cmp-diff.is-zero {
+      color: var(--mute);
+      font-weight: 500;
+    }
+
+    /* Classic Grouped Table Row Style */
+    .opt {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 10px;
+      align-items: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f2f2f2 100%);
+      border: 1px solid #999999;
+      border-radius: 10px;
+      padding: 9px 12px;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.75),
+        inset 0 1px 0 #ffffff;
+      transition: opacity 0.2s ease;
+    }
+
+    .opt-18,
+    .opt-24,
+    .opt-30 {
+      background: linear-gradient(180deg, #f3f3f3 0%, #e5e5e5 100%);
+    }
+
+    .opt-18 .main-line input.n,
+    .opt-24 .main-line input.n,
+    .opt-30 .main-line input.n {
+      background: linear-gradient(180deg, #8b94a0 0%, #5c6673 100%);
+      border-color: #3f4650;
+    }
+
+    .opt-18 .main-line input.pm,
+    .opt-24 .main-line input.pm,
+    .opt-30 .main-line input.pm {
+      color: #444444;
+      background: #fafafa;
+      border-color: #b0b0b0;
+    }
+
+    .opt-18 .rate-box .r,
+    .opt-24 .rate-box .r,
+    .opt-30 .rate-box .r {
+      color: #444444;
+      background: #e6e6e6;
+      border-color: #b0b0b0;
+    }
+
+    .opt-18 .sub,
+    .opt-24 .sub,
+    .opt-30 .sub {
+      color: #555555;
+      border-top-color: #cfcfcf;
+    }
+
+    .opt-18 .sub .t,
+    .opt-24 .sub .t,
+    .opt-30 .sub .t {
+      color: #333333;
+    }
+
+    .main-line {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      padding-left: 2px;
+    }
+
+    .times {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.44rem;
+      font-weight: 700;
+      color: #555555;
+      line-height: 1;
+      text-align: center;
+      min-width: 16px;
+      height: 38px;
+      text-shadow: 0 1px 0 #ffffff;
+    }
+
+    .main-line input.n {
+      width: 50px;
+      min-height: 36px;
+      padding: 2px 5px;
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(180deg, #6289cf 0%, #2d5aa9 50%, #234b91 51%, #1e4180 100%);
+      border: 1px solid #152e5c;
+      border-radius: 6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 1px 2px rgba(0, 0, 0, 0.2);
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .main-line input.pm {
+      width: 112px;
+      min-height: 38px;
+      padding: 3px 6px;
+      text-align: center;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid #8c8c8c;
+      border-radius: 6px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.16);
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .rate-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .rate-box .r {
+      width: 56px;
+      min-height: 22px;
+      padding: 1px 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--acc-deep);
+      background: #eef3fb;
+      border: 1px solid #a8bad4;
+      border-radius: 4px;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .rate-box span {
+      color: var(--mute);
+      font-size: 0.62rem;
+      white-space: nowrap;
+    }
+
+    .sub {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 0.68rem;
+      color: var(--mute);
+      padding-top: 5px;
+      border-top: 1px solid #d4d4d4;
+    }
+
+    .sub .t {
+      font-weight: 700;
+      color: var(--acc-deep);
+    }
+
+    .mute {
+      color: #4c566c;
+      font-size: 0.74rem;
+      text-align: center;
+      margin: 12px 4px 4px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .toggle-48 {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--bad);
+      margin: 2px 4px;
+      padding: 4px 2px;
+      cursor: pointer;
+      user-select: none;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .toggle-48 input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--bad);
+      cursor: pointer;
+    }
+
+    .opt-48.is-hidden {
+      opacity: 0.35;
+      filter: grayscale(0.8);
+      pointer-events: none;
+    }
+
+    .card-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="version-bar" aria-label="ข้อมูลเวอร์ชัน">
+    <span>update 1.012027 by Chayanon.m 2106</span>
+  </header>
+
+  <main>
+    <h1>
+      <span class="brand">Summit Capital Leasing</span>
+      ตารางผ่อนงวดรถ
+      <span class="subtitle">อัตราดอกเบี้ยคงที่ (Flat Rate)</span>
+    </h1>
+
+    <div class="mode-switch" role="tablist" aria-label="เลือกโหมดการคำนวณ">
+      <button type="button" class="mode-btn active" id="tabSingle" role="tab" aria-selected="true">ตารางเดี่ยว</button>
+      <button type="button" class="mode-btn" id="tabCompare" role="tab" aria-selected="false">ตารางคู่เทียบ</button>
+    </div>
+
+    <div id="singleView">
+      <section class="card card-top" aria-label="ข้อมูลราคาไฟแนนซ์">
+        <div class="fld">
+          <label for="price">ราคาไฟแนนซ์</label>
+          <input id="price" type="text" inputmode="decimal" placeholder="0" value="">
+        </div>
+        <div class="fld">
+          <label for="down">วางดาวน์</label>
+          <input id="down" type="text" inputmode="decimal" placeholder="0" value="">
+        </div>
+        <div class="hint"><span id="dpct"></span></div>
+        <div class="fld fld-total">
+          <label for="loan">ยอดจัดคงเหลือ</label>
+          <input id="loan" type="text" inputmode="decimal" placeholder="0" value="" readonly tabindex="-1">
+        </div>
+        <div class="err" id="err" role="alert"></div>
+        <div class="card-actions">
+          <button id="clearBtn" class="btn-clear" type="button">ล้างค่า</button>
+        </div>
+      </section>
+
+      <section class="card-opts" id="opts" aria-label="ตารางเปรียบเทียบค่างวด"></section>
+    </div>
+
+    <div id="compareView" class="is-mode-hidden" aria-label="โหมดตารางคู่เทียบ">
+      <section class="card card-top" style="padding: 12px 14px; margin-bottom: 10px;">
+        <div class="fld" style="margin: 0;">
+          <label for="cmpPrice" style="font-size: 0.94rem;">ราคาไฟแนนซ์</label>
+          <input id="cmpPrice" type="text" inputmode="decimal" placeholder="0" value="">
+        </div>
+        <div class="card-actions" style="margin-top: 8px;">
+          <button id="cmpClearBtn" class="btn-clear" type="button">ล้างค่า</button>
+        </div>
+      </section>
+
+      <div class="cmp-grid">
+        <div class="cmp-col col-a">
+          <div class="cmp-head">แบบ A</div>
+          <div class="cmp-field">
+            <label for="cmpDownA">วางดาวน์</label>
+            <div class="cmp-down-wrap">
+              <span class="cmp-pct-pop" id="cmpPctA"></span>
+              <input id="cmpDownA" type="text" inputmode="decimal" placeholder="0" value="">
+            </div>
+          </div>
+          <div class="cmp-meta">
+            <span>ยอดจัด</span>
+            <strong id="cmpLoanA">0</strong>
+          </div>
+        </div>
+        <div class="cmp-col col-b">
+          <div class="cmp-head">แบบ B</div>
+          <div class="cmp-field">
+            <label for="cmpDownB">วางดาวน์</label>
+            <div class="cmp-down-wrap">
+              <span class="cmp-pct-pop" id="cmpPctB"></span>
+              <input id="cmpDownB" type="text" inputmode="decimal" placeholder="0" value="">
+            </div>
+          </div>
+          <div class="cmp-meta">
+            <span>ยอดจัด</span>
+            <strong id="cmpLoanB">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmp-table-wrap">
+        <table class="cmp-table" aria-label="ตารางเปรียบเทียบค่างวดแบบ A และ B">
+          <thead>
+            <tr>
+              <th>งวด</th>
+              <th class="th-a">แบบ A</th>
+              <th class="th-b">แบบ B</th>
+              <th>ส่วนต่าง</th>
+            </tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+        <label class="toggle-48" style="margin-top: 6px;">
+          <input type="checkbox" id="cmpShow48"> แสดง 48 งวด
+        </label>
+      </div>
+    </div>
+
+    <p class="mute">ดอกเบี้ยคงที่ (Flat) เป็นเปอร์เซ็นต์ต่อเดือน คำนวณค่างวด ดอกเบี้ยรวม</p>
+    <p class="mute" style="margin-top: 2px;">และยอดผ่อนรวมให้อัตโนมัติตามยอดจัดคงเหลือ</p>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const val = el => parseFloat(String(el.value).replace(/,/g, "")) || 0;
+    const num = id => val($(id));
+    const fmtN = n => Math.round(n).toLocaleString("en-US");
+    const f0 = n => Math.round(n).toLocaleString("en-US");
+
+    const DEF = [
+      [18, 1.06],
+      [24, 1.07],
+      [30, 1.08],
+      [36, 1.09],
+      [42, 1.10],
+      [48, 1.12]
+    ];
+
+    const opts = $("opts");
+
+    DEF.forEach(([n, r]) => {
+      if (n === 48) {
+        const tg = document.createElement("label");
+        tg.className = "toggle-48";
+        tg.innerHTML = '<input type="checkbox" id="show48"> แสดง 48 งวด';
+        opts.append(tg);
+      }
+
+      const d = document.createElement("div");
+      d.className = "opt opt-" + n + (n === 48 ? " is-hidden" : "");
+      d.innerHTML =
+        '<div class="main-line">' +
+          '<input class="n" type="text" readonly tabindex="-1" aria-label="จำนวนงวด">' +
+          '<span class="times">×</span>' +
+          '<input class="pm" type="text" readonly tabindex="-1" aria-label="ค่างวดต่อเดือน" placeholder="0">' +
+        '</div>' +
+        '<div class="rate-box">' +
+          '<input class="r" type="text" readonly tabindex="-1" aria-label="ดอกเบี้ยต่อเดือน (%)">' +
+          '<span>ต่อเดือน</span>' +
+        '</div>' +
+        '<div class="sub">' +
+          '<span class="i"></span>' +
+          '<span class="t"></span>' +
+        '</div>';
+      d.querySelector(".n").value = n;
+      d.querySelector(".r").value = r.toFixed(2) + "%";
+      opts.append(d);
+    });
+
+    const show48 = $("show48");
+    const opt48 = document.querySelector(".opt-48");
+    if (show48 && opt48) {
+      show48.addEventListener("change", () => {
+        opt48.classList.toggle("is-hidden", !show48.checked);
+      });
+    }
+
+    const rows = [...document.querySelectorAll(".opt")];
+
+    function fmtIn(el) {
+      if (el.type === "number") {
+        let s = el.value;
+        if (/^0[0-9]/.test(s)) {
+          el.value = s.replace(/^0+(?=[0-9])/, "");
+        }
+        return;
+      }
+      try {
+        const raw = el.value;
+        const pos = el.selectionStart == null ? raw.length : el.selectionStart;
+        const before = raw.slice(0, pos).replace(/[^0-9.]/g, "").length;
+        const parts = raw.replace(/[^0-9.]/g, "").split(".");
+        let intStr = parts[0];
+        if (/^0[0-9]/.test(intStr)) {
+          intStr = intStr.replace(/^0+(?=[0-9])/, "");
+        }
+        const ip = intStr.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        const s = parts.length > 1 ? ip + "." + parts.slice(1).join("").slice(0, 2) : ip;
+        el.value = s;
+        let c = 0, i = 0;
+        for (; i < s.length && c < before; i++) {
+          if (/[0-9.]/.test(s[i])) c++;
+        }
+        el.setSelectionRange(i, i);
+      } catch (e) {}
+    }
+
+    function clearManual() {
+      rows.forEach(o => delete o.dataset.manual);
+    }
+
+    function calc() {
+      try {
+        const p = num("price");
+        const dn = num("down");
+        const L = num("loan");
+
+        const dpctEl = $("dpct");
+        if (p > 0 && dn > 0) {
+          dpctEl.textContent = (dn / p * 100).toFixed(2) + "%";
+          dpctEl.classList.add("show");
+        } else {
+          dpctEl.textContent = "";
+          dpctEl.classList.remove("show");
+        }
+
+        let msg = "";
+        if (dn < 0 || p < 0) msg = "ตัวเลขต้องไม่ติดลบ";
+        else if (p > 0 && L <= 0) msg = "ยอดจัดต้องมากกว่า 0 ลดเงินดาวน์ลง";
+        $("err").textContent = msg;
+
+        const ok = L > 0 && !msg;
+
+        rows.forEach(o => {
+          const n = Math.floor(val(o.querySelector(".n")));
+          const r = val(o.querySelector(".r"));
+          const pm = o.querySelector(".pm");
+          const i = o.querySelector(".i");
+          const t = o.querySelector(".t");
+
+          if (!ok || n <= 0) {
+            if (!o.dataset.manual) pm.value = "";
+            i.textContent = "";
+            t.textContent = "";
+            return;
+          }
+
+          let P;
+          if (o.dataset.manual) {
+            P = val(pm);
+          } else {
+            P = (L + L * (r / 100) * n) / n;
+            P = Math.floor(P + 1e-9);
+            pm.value = fmtN(P);
+          }
+
+          if (!(P > 0)) {
+            i.textContent = "";
+            t.textContent = "";
+            return;
+          }
+
+          const tot = P * n;
+          i.textContent = "เงินต้น " + f0(L) + " + " + f0(tot - L) + " ดอกเบี้ย = ";
+          t.textContent = "ผ่อนรวม " + f0(tot) + " บาท";
+        });
+      } catch (e) {
+        $("err").textContent = "เกิดข้อผิดพลาดในการคำนวณ";
+      }
+    }
+
+    $("price").oninput = () => {
+      fmtIn($("price"));
+      const loanVal = num("price") || num("down") ? Math.round(num("price") - num("down")) : 0;
+      $("loan").value = fmtN(loanVal);
+      clearManual();
+      calc();
+    };
+
+    $("down").oninput = () => {
+      fmtIn($("down"));
+      const loanVal = num("price") || num("down") ? Math.round(num("price") - num("down")) : 0;
+      $("loan").value = fmtN(loanVal);
+      clearManual();
+      calc();
+    };
+
+    $("clearBtn").addEventListener("click", () => {
+      $("price").value = "";
+      $("down").value = "";
+      $("loan").value = "";
+      $("dpct").textContent = "";
+      $("dpct").classList.remove("show");
+      $("err").textContent = "";
+      clearManual();
+      calc();
+      $("price").focus();
+    });
+
+    const tabSingle = $("tabSingle");
+    const tabCompare = $("tabCompare");
+    const singleView = $("singleView");
+    const compareView = $("compareView");
+    const cmpBody = $("cmpBody");
+    const cmpShow48 = $("cmpShow48");
+
+    function calcCompare() {
+      const p = num("cmpPrice");
+      const da = num("cmpDownA");
+      const db = num("cmpDownB");
+      const la = p > 0 ? Math.max(0, Math.round(p - da)) : 0;
+      const lb = p > 0 ? Math.max(0, Math.round(p - db)) : 0;
+      const show48Row = cmpShow48 && cmpShow48.checked;
+
+      $("cmpLoanA").textContent = fmtN(la);
+      $("cmpLoanB").textContent = fmtN(lb);
+
+      const pctA = $("cmpPctA");
+      const pctB = $("cmpPctB");
+      if (pctA) {
+        if (p > 0 && da > 0) {
+          pctA.textContent = (da / p * 100).toFixed(1) + "%";
+          pctA.classList.remove("is-free");
+          pctA.classList.add("show");
+        } else if (p > 0) {
+          pctA.textContent = "ฟรีดาวน์";
+          pctA.classList.add("is-free", "show");
+        } else {
+          pctA.textContent = "";
+          pctA.classList.remove("is-free", "show");
+        }
+      }
+      if (pctB) {
+        if (p > 0 && db > 0) {
+          pctB.textContent = (db / p * 100).toFixed(1) + "%";
+          pctB.classList.remove("is-free");
+          pctB.classList.add("show");
+        } else if (p > 0) {
+          pctB.textContent = "ฟรีดาวน์";
+          pctB.classList.add("is-free", "show");
+        } else {
+          pctB.textContent = "";
+          pctB.classList.remove("is-free", "show");
+        }
+      }
+
+      cmpBody.innerHTML = DEF.filter(([n]) => n !== 48 || show48Row).map(([n, r]) => {
+        const pa = la > 0 ? Math.floor(((la + la * (r / 100) * n) / n) + 1e-9) : 0;
+        const pb = lb > 0 ? Math.floor(((lb + lb * (r / 100) * n) / n) + 1e-9) : 0;
+        const diff = pa > 0 && pb > 0 ? Math.abs(pa - pb) : 0;
+        const totA = pa * n;
+        const totB = pb * n;
+        const diffTot = pa > 0 && pb > 0 ? Math.abs(totA - totB) : 0;
+        return (
+          "<tr>" +
+            '<td><span class="cmp-n">' + n + '</span></td>' +
+            '<td><span class="cmp-val">' + (pa > 0 ? fmtN(pa) : "-") + '</span>' +
+              (pa > 0 ? '<span class="cmp-sub">' + f0(totA) + '</span>' : "") +
+            "</td>" +
+            '<td><span class="cmp-val cmp-val-b">' + (pb > 0 ? fmtN(pb) : "-") + '</span>' +
+              (pb > 0 ? '<span class="cmp-sub">' + f0(totB) + '</span>' : "") +
+            "</td>" +
+            '<td><span class="cmp-diff' + (diff === 0 ? " is-zero" : "") + '">' +
+              (diff > 0 ? fmtN(diff) : "-") +
+            "</span>" +
+              (diffTot > 0 ? '<span class="cmp-sub">' + f0(diffTot) + '</span>' : "") +
+            "</td>" +
+          "</tr>"
+        );
+      }).join("");
+    }
+
+    if (cmpShow48) {
+      cmpShow48.addEventListener("change", calcCompare);
+    }
+
+    tabSingle.addEventListener("click", () => {
+      tabSingle.classList.add("active");
+      tabCompare.classList.remove("active");
+      tabSingle.setAttribute("aria-selected", "true");
+      tabCompare.setAttribute("aria-selected", "false");
+      singleView.classList.remove("is-mode-hidden");
+      compareView.classList.add("is-mode-hidden");
+    });
+
+    tabCompare.addEventListener("click", () => {
+      tabCompare.classList.add("active");
+      tabSingle.classList.remove("active");
+      tabCompare.setAttribute("aria-selected", "true");
+      tabSingle.setAttribute("aria-selected", "false");
+      singleView.classList.add("is-mode-hidden");
+      compareView.classList.remove("is-mode-hidden");
+      if (!$("cmpPrice").value && $("price").value) {
+        $("cmpPrice").value = $("price").value;
+        $("cmpDownA").value = $("down").value;
+      }
+      calcCompare();
+    });
+
+    ["cmpPrice", "cmpDownA", "cmpDownB"].forEach(id => {
+      $(id).addEventListener("input", () => {
+        fmtIn($(id));
+        calcCompare();
+      });
+    });
+
+    // ปุ่มล้างค่าในโหมดตารางคู่เทียบ
+    $("cmpClearBtn").addEventListener("click", () => {
+      $("cmpPrice").value = "";
+      $("cmpDownA").value = "";
+      $("cmpDownB").value = "";
+      calcCompare();
+      $("cmpPrice").focus();
+    });
+
+    calc();
+    calcCompare();
+  </script>
+</body>
+</html>
