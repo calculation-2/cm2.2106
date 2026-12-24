@@ -622,6 +622,13 @@
     .opt-24,
     .opt-30 {
       background: linear-gradient(180deg, #f3f3f3 0%, #e5e5e5 100%);
+      cursor: pointer;
+    }
+
+    .opt-18.is-active,
+    .opt-24.is-active,
+    .opt-30.is-active {
+      background: linear-gradient(180deg, #ffffff 0%, #f2f2f2 100%);
     }
 
     .opt-18 .main-line input.n,
@@ -629,6 +636,13 @@
     .opt-30 .main-line input.n {
       background: linear-gradient(180deg, #8b94a0 0%, #5c6673 100%);
       border-color: #3f4650;
+    }
+
+    .opt-18.is-active .main-line input.n,
+    .opt-24.is-active .main-line input.n,
+    .opt-30.is-active .main-line input.n {
+      background: linear-gradient(180deg, #6289cf 0%, #2d5aa9 50%, #234b91 51%, #1e4180 100%);
+      border-color: #152e5c;
     }
 
     .opt-18 .main-line input.pm,
@@ -639,12 +653,28 @@
       border-color: #b0b0b0;
     }
 
+    .opt-18.is-active .main-line input.pm,
+    .opt-24.is-active .main-line input.pm,
+    .opt-30.is-active .main-line input.pm {
+      color: var(--ink);
+      background: #ffffff;
+      border-color: #8c8c8c;
+    }
+
     .opt-18 .rate-box .r,
     .opt-24 .rate-box .r,
     .opt-30 .rate-box .r {
       color: #444444;
       background: #e6e6e6;
       border-color: #b0b0b0;
+    }
+
+    .opt-18.is-active .rate-box .r,
+    .opt-24.is-active .rate-box .r,
+    .opt-30.is-active .rate-box .r {
+      color: var(--acc-deep);
+      background: #eef3fb;
+      border-color: #a8bad4;
     }
 
     .opt-18 .sub,
@@ -654,18 +684,72 @@
       border-top-color: #cfcfcf;
     }
 
+    .opt-18.is-active .sub,
+    .opt-24.is-active .sub,
+    .opt-30.is-active .sub {
+      color: var(--mute);
+      border-top-color: #d4d4d4;
+    }
+
     .opt-18 .sub .t,
     .opt-24 .sub .t,
     .opt-30 .sub .t {
       color: #333333;
     }
 
-    .main-line {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 6px;
-      padding-left: 2px;
+    .opt-18.is-active .sub .t,
+    .opt-24.is-active .sub .t,
+    .opt-30.is-active .sub .t {
+      color: var(--acc-deep);
+    }
+
+    /* Allow 36/42/48-month cards to toggle into the muted 18-month card palette */
+    .opt-36,
+    .opt-42,
+    .opt-48 {
+      cursor: pointer;
+    }
+
+    .opt-36.is-muted,
+    .opt-42.is-muted,
+    .opt-48.is-muted {
+      background: linear-gradient(180deg, #f3f3f3 0%, #e5e5e5 100%);
+    }
+
+    .opt-36.is-muted .main-line input.n,
+    .opt-42.is-muted .main-line input.n,
+    .opt-48.is-muted .main-line input.n {
+      background: linear-gradient(180deg, #8b94a0 0%, #5c6673 100%);
+      border-color: #3f4650;
+    }
+
+    .opt-36.is-muted .main-line input.pm,
+    .opt-42.is-muted .main-line input.pm,
+    .opt-48.is-muted .main-line input.pm {
+      color: #444444;
+      background: #fafafa;
+      border-color: #b0b0b0;
+    }
+
+    .opt-36.is-muted .rate-box .r,
+    .opt-42.is-muted .rate-box .r,
+    .opt-48.is-muted .rate-box .r {
+      color: #444444;
+      background: #e6e6e6;
+      border-color: #b0b0b0;
+    }
+
+    .opt-36.is-muted .sub,
+    .opt-42.is-muted .sub,
+    .opt-48.is-muted .sub {
+      color: #555555;
+      border-top-color: #cfcfcf;
+    }
+
+    .opt-36.is-muted .sub .t,
+    .opt-42.is-muted .sub .t,
+    .opt-48.is-muted .sub .t {
+      color: #333333;
     }
 
     .times {
@@ -972,6 +1056,42 @@
     }
 
     const rows = [...document.querySelectorAll(".opt")];
+
+    // Toggle 18/24/30-month cards between muted gray and active 36-month styling on tap
+    rows.forEach(o => {
+      if (o.classList.contains("opt-18") || o.classList.contains("opt-24") || o.classList.contains("opt-30")) {
+        o.setAttribute("role", "button");
+        o.setAttribute("tabindex", "0");
+        o.setAttribute("aria-pressed", "false");
+        const toggleCard = () => {
+          const active = o.classList.toggle("is-active");
+          o.setAttribute("aria-pressed", active ? "true" : "false");
+        };
+        o.addEventListener("click", toggleCard);
+        o.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleCard();
+          }
+        });
+      } else if (o.classList.contains("opt-36") || o.classList.contains("opt-42") || o.classList.contains("opt-48")) {
+        // Toggle 36/42/48-month cards between default active styling and muted 18-month styling
+        o.setAttribute("role", "button");
+        o.setAttribute("tabindex", "0");
+        o.setAttribute("aria-pressed", "false");
+        const toggleMuted = () => {
+          const muted = o.classList.toggle("is-muted");
+          o.setAttribute("aria-pressed", muted ? "true" : "false");
+        };
+        o.addEventListener("click", toggleMuted);
+        o.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleMuted();
+          }
+        });
+      }
+    });
 
     // Format numeric inputs with comma separators while preserving caret position
     function fmtIn(el) {
