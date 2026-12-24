@@ -311,28 +311,6 @@
         0 0 1px rgba(0, 0, 0, 0.2);
     }
 
-    .btn-clear:hover {
-      background: linear-gradient(
-        180deg,
-        #8fa7d6 0%,
-        #6282bf 50%,
-        #4a6bad 51%,
-        #3f609f 100%
-      );
-    }
-
-    .btn-clear:active {
-      background: linear-gradient(180deg, #162849 0%, #203761 100%);
-      border-color: #0e1a30;
-      color: #c7d6ef;
-      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8);
-      transform: translateY(4px) scale(0.92);
-      box-shadow:
-        inset 0 4px 10px rgba(0, 0, 0, 0.8),
-        inset 0 1px 2px rgba(0, 0, 0, 0.9),
-        0 0 0 rgba(0, 0, 0, 0);
-    }
-
     /* Classic iPhone 3G UISegmentedControl */
     .mode-switch {
       position: relative;
@@ -376,12 +354,12 @@
       text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
       background: linear-gradient(
         180deg,
-        #5e87d6 0%,
-        #366ad3 49%,
-        #2253b8 50%,
-        #1e4aa6 100%
+        #6889c2 0%,
+        #3f68ad 48%,
+        #2b5192 50%,
+        #1f427e 100%
       );
-      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.28);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
     }
 
     .is-mode-hidden {
@@ -932,12 +910,14 @@
   </main>
 
   <script>
+    // DOM helper and numeric formatting utilities
     const $ = id => document.getElementById(id);
     const val = el => parseFloat(String(el.value).replace(/,/g, "")) || 0;
     const num = id => val($(id));
     const fmtN = n => Math.round(n).toLocaleString("en-US");
     const f0 = n => Math.round(n).toLocaleString("en-US");
 
+    // Default flat-rate tiers: [months, monthlyRatePercent]
     const DEF = [
       [18, 1.06],
       [24, 1.07],
@@ -949,6 +929,7 @@
 
     const opts = $("opts");
 
+    // Build single-mode installment rows and 48-month visibility toggle
     DEF.forEach(([n, r]) => {
       if (n === 48) {
         const tg = document.createElement("label");
@@ -988,6 +969,7 @@
 
     const rows = [...document.querySelectorAll(".opt")];
 
+    // Format numeric inputs with comma separators while preserving caret position
     function fmtIn(el) {
       if (el.type === "number") {
         let s = el.value;
@@ -1020,6 +1002,7 @@
       rows.forEach(o => delete o.dataset.manual);
     }
 
+    // Recalculate single-table flat-rate installments, interest, and totals
     function calc() {
       try {
         const p = num("price");
@@ -1115,6 +1098,7 @@
     const cmpBody = $("cmpBody");
     const cmpShow48 = $("cmpShow48");
 
+    // Recalculate side-by-side Plan A vs Plan B comparison table
     function calcCompare() {
       const p = num("cmpPrice");
       const da = num("cmpDownA");
@@ -1185,6 +1169,7 @@
       cmpShow48.addEventListener("change", calcCompare);
     }
 
+    // Tab switching between single table and side-by-side comparison
     tabSingle.addEventListener("click", () => {
       tabSingle.classList.add("active");
       tabCompare.classList.remove("active");
@@ -1215,7 +1200,7 @@
       });
     });
 
-    // ปุ่มล้างค่าในโหมดตารางคู่เทียบ
+    // Clear button for comparison mode
     $("cmpClearBtn").addEventListener("click", () => {
       $("cmpPrice").value = "";
       $("cmpDownA").value = "";
